@@ -2,7 +2,7 @@
   "name": "@tangible/logic",
   "type": "module",
   "private": true,
-  "version": "2026.11.26",
+  "version": "2026.12.4",
   "description": "Build and evaluate conditional rules",
   "homepage": "https://github.com/tangibleinc/logic",
   "repository": {
