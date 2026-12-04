@@ -120,6 +120,11 @@ $html->logic_comparisons = [
 
 $html->logic_comparison_keys = null;
 
+/**
+ * Render only when rules are from trusted sources
+ */
+$html->logic_render_values = true;
+
 $html->evaluate_logic_comparison = function( $operand, $value, $current_value, $atts = [] ) use ( $html, $loop ) {
   $condition = true;
 
@@ -465,7 +470,7 @@ $html->evaluate_logic_comparison = function( $operand, $value, $current_value, $
     case 'matches_pattern':
 
       if ( is_string( $value ) && !empty($value) ) {
-        if ($value[0]!=='/') {
+        if ( $value[0] !== '/' && $html->logic_render_values ) {
 
           // Without delimiter - Render dynamic tags
 

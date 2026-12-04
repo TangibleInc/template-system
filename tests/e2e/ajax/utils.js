@@ -20,6 +20,17 @@ const sign = (phpArray) =>
     `eval 'echo tangible\\template_system::$html->create_data_hash(${phpArray});'`,
   ).trim()
 
+// Same as sign, for logic rule groups (values excluded)
+const signLogic = (phpArray) =>
+  wp(
+    `eval '
+      $html = tangible\\template_system::$html;
+      echo $html->create_data_hash(
+        $html->format_logic_signed_data(${phpArray})
+      );
+    '`,
+  ).trim()
+
 let seeded = false
 
 const seed = () => {
@@ -161,6 +172,7 @@ export {
   useAuthedAjax,
   useGuestPage,
   sign,
+  signLogic,
   ajaxURL,
   SECRET_USER_EMAIL,
   SECRET_OPTION_VALUE,

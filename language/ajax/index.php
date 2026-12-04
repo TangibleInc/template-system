@@ -62,6 +62,25 @@ ajax\add_public_action('tangible_template_render', function( $request ) use ($ht
   }
 });
 
-ajax\add_public_action('tangible_template_logic_evaluate', function( $request ) use ( $logic ) {
-  return $logic->evaluate( $request );
+ajax\add_public_action('tangible_template_logic_evaluate', function( $request ) use ( $html, $logic ) {
+
+  /**
+   * Values should not be rendered as they are not part of the hash
+   *
+   * @see language/logic/comparison.php
+   */
+  $html->logic_render_values = false;
+
+  $rule_groups = (array)  ( $request['rule_groups'] ?? [] );
+  $hash        = (string) ( $request['hash'] ?? '' );
+
+  // Verify hash @see /utils/hash.php
+  if ( ! $html->verify_data_hash(
+    $html->format_logic_signed_data( $rule_groups ),
+    $hash
+  ) ) {
+    return ajax\error( [ 'message' => 'Invalid logic hash' ] );
+  }
+
+  return $logic->evaluate( $rule_groups );
 });
