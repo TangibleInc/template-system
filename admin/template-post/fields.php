@@ -25,6 +25,24 @@ $plugin->template_field_defaults = [
   'atomic_css'        => '',
 ];
 
+/**
+ * Meta keys reserved for WordPress (protected meta) and the template editor
+ *
+ * @see maybe_save_style_compiled() in ./save.php
+ * @see https://developer.wordpress.org/reference/functions/is_protected_meta/
+ */
+$plugin->is_protected_meta = function( $key ) use ( $plugin ): bool {
+
+  if ( is_protected_meta( $key, 'post' ) ) return true;
+
+  $protected_keys = [
+    ...array_keys( $plugin->template_field_defaults ),
+    'style_compiled',
+  ];
+
+  return in_array( $key, $protected_keys );
+};
+
 $plugin->get_template_fields = function( $post ) use ( $plugin ) {
 
   if (is_numeric( $post )) $post = get_post( $post ); // Accept post ID

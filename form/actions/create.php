@@ -2,7 +2,7 @@
 /**
  * Create post
  */
-$html->form_actions['create'] = function( $attributes, $data ) use ( $html, $loop ) {
+$html->form_actions['create'] = function( $attributes, $data ) use ( $html, $loop, $plugin ) {
 
   if (empty( $attributes['type'] )) return [
     'error' => 'Action type is required',
@@ -43,6 +43,9 @@ $html->form_actions['create'] = function( $attributes, $data ) use ( $html, $loo
   }
 
   foreach ( $data as $key => $value ) {
+
+    if ( $plugin->is_protected_meta( $key ) ) continue;
+
     /**
      * Add backslash \ escaping to compensate for the call to stripslashes()
      * by wp_insert_post(), wp_update_post(), and update_post_meta().
@@ -68,7 +71,7 @@ $html->form_actions['create'] = function( $attributes, $data ) use ( $html, $loo
   $result = wp_insert_post( $post_data );
 
   if ( empty( $result ) || is_wp_error( $result ) ) {
-    return [ 'error' => "Failed action \"$action\"" ];
+    return [ 'error' => 'Failed action "create"' ];
   }
 
   if ( isset( $attributes['mail'] ) ) {
