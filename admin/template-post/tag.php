@@ -64,6 +64,13 @@ $plugin->template_tag_and_shortcode = function($atts, $nodes = []) use ($plugin,
 
   if (empty($post)) return;
 
+  $is_post_type_allowed = in_array(
+    $post->post_type,
+    $plugin->template_post_types
+  );
+
+  if ( ! $is_post_type_allowed ) return;
+
   unset($atts['keys']);
 
   // Pass attributes as local variables
