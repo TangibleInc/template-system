@@ -267,6 +267,17 @@ $ensure_page( 'e2e-ajax-xss-display', 'E2E Ajax XSS Display', <<<'HTML'
 HTML );
 
 /**
+ * A create form declaring template and protected meta keys as fields, so the
+ * create action's own refusal is tested past the signed field names
+ *
+ * @see form/actions/create.php
+ * @see tests/e2e/ajax/form-create-template-meta.js
+ */
+$ensure_page( 'e2e-ajax-template-meta-form', 'E2E Ajax Template Meta Form',
+  '<Load file="' . __DIR__ . '/fixtures/template-meta-form.html" />'
+);
+
+/**
  * The tests instance ships the intentionally empty block theme, which renders
  * nothing on the frontend. The Table pages need a real theme so they output the
  * ajax config and nonce the tests read.

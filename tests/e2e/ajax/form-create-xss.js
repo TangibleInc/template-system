@@ -1,5 +1,5 @@
 import { test, expect } from '@wordpress/e2e-test-utils-playwright'
-import { useGuestAjax } from './utils.js'
+import { useGuestAjax, formLocation } from './utils.js'
 import { wp } from '../../wp.js'
 
 const { describe, afterEach } = test
@@ -65,9 +65,7 @@ describe('Security: unauthenticated stored XSS via Form create', () => {
       'data[data][note]': PAYLOAD,
       'data[data][message][0]': PAYLOAD,
       'data[data][message][1][nested]': PAYLOAD,
-    }
-    for (const [key, value] of Object.entries(location)) {
-      form[`data[location][${key}]`] = value
+      ...formLocation(location),
     }
 
     const res = await ajax.post(form)
