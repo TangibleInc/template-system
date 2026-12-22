@@ -31,6 +31,26 @@ const signLogic = (phpArray) =>
     '`,
   ).trim()
 
+/**
+ * A form location as POST fields, with the signed field names as a list the way
+ * jQuery serializes it
+ *
+ * @see form/tag.php
+ */
+const formLocation = (location) => {
+  const form = {}
+  for (const [key, value] of Object.entries(location)) {
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => {
+        form[`data[location][${key}][${index}]`] = item
+      })
+    } else {
+      form[`data[location][${key}]`] = value
+    }
+  }
+  return form
+}
+
 let seeded = false
 
 const seed = () => {
@@ -171,6 +191,7 @@ export {
   useGuestAjax,
   useAuthedAjax,
   useGuestPage,
+  formLocation,
   sign,
   signLogic,
   ajaxURL,

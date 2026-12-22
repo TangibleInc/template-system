@@ -21,8 +21,21 @@ $html->process_form_request = function($request) use ($html) {
   }
 
   // Validate location hash - see ./tag.php and /utils/hash.php
-  if (!$html->verify_data_hash($location, $hash)) {
+  if ( ! $html->verify_data_hash(
+    $html->format_signed_data( $location ),
+    $hash
+  ) ) {
     return [ 'error' => 'Invalid form location' ];
+  }
+
+  if ( ! is_array( $data ) ) $data = [];
+
+  $allowed_fields   = $location['fields'] ?? [];
+  $submitted_fields = array_keys( $data );
+
+  // Only the fields the form rendered - see ./tag.php
+  if ( array_diff( $submitted_fields, $allowed_fields ) ) {
+    return [ 'error' => 'Invalid form fields' ];
   }
 
   // Get form action attributes from template location

@@ -1,4 +1,5 @@
 <?php
+use tangible\html;
 
 $html->current_form_attributes = [];
 $html->processing_form_request = false;
@@ -99,12 +100,24 @@ $html->add_open_tag('Form', function($atts, $nodes) use ($html) {
   // Return to form handler
   if ($html->processing_form_request) return;
 
+  /**
+   * Fields defined in the <Form /> need to be used to generate the hash
+   * and passed back to the form handler for validation
+   *
+   * @see ./process.php
+   */
+  $location['fields'] = $html->get_form_field_names(
+    html\parse( $content )
+  );
+
   // Form data for frontend
   $html->enqueue_form([
     'id'       => $form_id,
     'location' => $location,
     // @see /utils/hash.php
-    'hash'     => $html->create_data_hash( $location ),
+    'hash'     => $html->create_data_hash(
+      $html->format_signed_data( $location )
+    ),
   ]);
 
   return $content;
