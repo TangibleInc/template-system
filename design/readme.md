@@ -4,7 +4,7 @@ The Design library provides building blocks for creating design systems.
 
 ## Document
 
-The library is developed as part of a living [documentation site](https://design.tangible.one).
+This is an earlier design library, kept here for the Template System. The current design system is [`@tangible/ui`](https://design.tangible.one).
 
 ## Develop
 
@@ -12,11 +12,11 @@ Prerequisites: [Git](https://git-scm.com/), [Node](https://nodejs.org/en/) (vers
 
 ### Install
 
-Clone the Git repository, and install dependencies.
+The source is the `design` folder of the Template System repository. Clone the repository, and install dependencies.
 
 ```sh
-git clone git@github.com:tangibleinc/design
-cd design
+git clone git@github.com:tangibleinc/template-system
+cd template-system/design
 npm install
 ```
 

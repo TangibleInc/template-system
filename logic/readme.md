@@ -95,7 +95,7 @@ Dynamic rules
 
 ```ts
 const ruleEvaluator = (rule, data) => {
-  return data[ rule.key ] === data[ rule.value ]
+  return data[ rule.key ] === rule.value
 } 
 
 const condition = {
@@ -115,7 +115,7 @@ Basic
 use tangible\logic;
 
 logic\evaluate([
-  '==': [1, 1]  
+  '==' => [1, 1]
 ]); // === true
 ```
 
@@ -123,19 +123,19 @@ Dynamic rules
 
 ```php
 $rule_evaluator = function($rule, $data) {
-  return $data[ rule['key'] ] === $data[ rule['value'] ];
+  return $data[ $rule['key'] ] === $rule['value'];
 };
 
-$condition = {
+$condition = [
   'rule' => [
     'key' => 'example',
     'value' => '123'
   ]
-}
+];
 
 $data = [ 'example' => '123' ];
 
-$result = logic/evaluate($condition, $rule_evaluator, $data);
+$result = logic\evaluate($condition, $rule_evaluator, $data);
 ```
 
 
